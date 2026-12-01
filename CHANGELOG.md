@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.5
+
+Works with the same engines as 0.6.4: engine 0.4.2 and newer (0.5.6 for record locks, 0.6.4 for
+App front-page links).
+
+**The usage tiles say what they measure.** The cockpit's host tiles read `cpu in use`,
+`memory in use`, `disk used`, `apps volumes used` and `caps set on apps`, each with a hover that
+explains it. The disk tile shows the total beside what is free, and the caps tile spells out that
+the Apps' memory and CPU limits are what they may use, not what they use.
+
+**The engine list fits the window.** Studio's engine and project picker no longer runs past the
+bottom of a short window; the list scrolls inside its card.
+
 ## 0.6.4
 
 The Apps pool numbers come from the portal's host sample, so they appear once the `synthigy` CLI
