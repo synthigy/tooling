@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.6
+
+Works with the same engines as 0.6.4: engine 0.4.2 and newer (0.5.6 for record locks, 0.6.4 for
+App front-page links).
+
+**Memory says what it counts.** The host memory lane shows the busiest minute of each bar and
+names its measures: what the host has in use (file cache the kernel can free is not counted), and
+the engine's, the portal's and the Apps' memory beside it, which are not parts of the area and can
+cross it. On a host that is itself a container, the total is marked `container` and is that
+container's memory limit.
+
+**An App's charts say "now" and "peak".** The numbers beside each chart are the newest minute and
+are marked `now`; the bars are the highest minute in each slice, and the chart says how long a
+slice is. The Memory tile explains that idle file cache is not counted.
+
 ## 0.6.5
 
 Works with the same engines as 0.6.4: engine 0.4.2 and newer (0.5.6 for record locks, 0.6.4 for
