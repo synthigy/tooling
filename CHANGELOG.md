@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.6.4
+
+The Apps pool numbers come from the portal's host sample, so they appear once the `synthigy` CLI
+is this version or newer; links that open an App's own front page need engine 0.6.4. Everything
+else works with engine 0.4.2 and newer (0.5.6 for record locks); on an engine without the Apps
+module the Apps tab stays locked and the other tools are untouched.
+
+**The Apps pool is visible at last.** The Apps tab's Volumes line now carries the pool beside the
+grants — `granted 38 GB · pool 2 GB of 1 TB` — amber from 90 % used — and the cockpit's usage lens
+gained an `apps storage` tile: what the volumes hold of what the pool reserves, and what is granted
+on top. Until now only each App's own cap was on the page, so four tenants read as "2 GB of 40 GB"
+and nothing said how large the pool was or how much of it was left.
+
+**A link to an App lands where the App says.** Hosts carry the engine's `landing_url`, so opening
+an App's domain from the Apps tab goes to its front page (`landingPath` in its manifest) instead of
+whatever its root serves.
+
+**Each window says which engine it shows.** The frame carries an engine chip: the name, the host
+when it differs from the name, and a marker when the engine is unreachable. The host page sets it.
+
 ## 0.6.3
 
 Apps need an engine newer than 0.5.6 with the Apps module on. Everything else still works with
