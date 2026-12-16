@@ -22,10 +22,7 @@
 # SYNTHIGY_CA_BUNDLE for the synthigy command itself).
 set -eu
 
-# The portal BINARY ships from its own repo, always — never the engine
-# channel (SYNTHIGY_RELEASES_REPO picks db/obs jars for `synthigy up`, and
-# a nightly/custom engine mirror carries no portal binaries at all; see
-# runtime.PortalReleasesRepo / tooling/portal/AGENTS.md).
+# The portal binary ships from its own repo (runtime.PortalReleasesRepo).
 REPO="${SYNTHIGY_PORTAL_RELEASES_REPO:-synthigy/tooling}"
 DIR="${SYNTHIGY_INSTALL_DIR:-$HOME/.synthigy/bin}"
 VERSION="${1:-latest}"

@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.7.0
+
+Works with the same engines as 0.6.4: engine 0.4.2 and newer (0.5.6 for record locks, 0.6.4 for
+App front-page links), except the Apps tab, which reads App owner groups and needs engine 0.7.0.
+
+**The CLI starts engine 0.7.0.** From 0.7.0 every engine bundle is a runnable jar, and only this
+CLI (0.7.0 or newer) can launch it; older CLIs cannot. Engines up to 0.6.6 still launch as before.
+Upgrade the CLI before the engine.
+
+**Removed.** `synthigy mcp` is gone: Studio's own MCP server (`synthigy-studio --mcp`) replaces
+it. The settings `SYNTHIGY_REQUIRE`, `SYNTHIGY_MODULES`, `SYNTHIGY_HTTPKIT_MAX_BODY`,
+`SYNTHIGY_RELEASES_REPO` and `SYNTHIGY_DEV_NREPL_PORT` are no longer read.
+
+**Studio keeps the synthigy CLI current.** Studio installs the CLI by itself when it is missing
+or doesn't run, with nothing to click. If it can't (no network, say), it says why and keeps trying.
+The bottom-right corner of the start page shows Studio's and the CLI's versions. A CLI older than
+the release this Studio shipped with is marked, with Upgrade, and a newer CLI release is pointed
+out the same way.
+
+**Memory says what it counts.** The host memory lane shows the busiest minute of each bar and
+names its measures: what the host has in use (file cache the kernel can free is not counted), and
+the engine's, the portal's and the Apps' memory beside it, which are not parts of the area and can
+cross it. On a host that is itself a container, the total is marked `container` and is that
+container's memory limit.
+
+**An App's charts say "now" and "peak".** The numbers beside each chart are the newest minute and
+are marked `now`; the bars are the highest minute in each slice, and the chart says how long a
+slice is. The Memory tile explains that idle file cache is not counted.
+
 ## 0.6.6
 
 Works with the same engines as 0.6.4: engine 0.4.2 and newer (0.5.6 for record locks, 0.6.4 for
