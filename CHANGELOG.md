@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.1
+
+Works with the same engines as 0.7.0. Pairs with engine 0.7.1, whose SQLite default pool is now 16.
+
+**`SYNTHIGY_JAVA_OPTS` really overrides.** It used to come before the flags the CLI derives (trust
+store, proxy, processor count, class archive), so for any flag set twice the CLI's value won. It now
+comes after them.
+
+**App health checks.** A service that answers 500 or 404 on its health path is restarted again
+instead of being left running; a busy answer (503 or 429) never restarts it, and a service that
+recovers after a crash reports running again.
+
+**Tenants under load stay up.** A tenant's `/health` answers busy for a running engine that is too
+loaded to answer within a second, so the host no longer restarts a tenant that is only slow. An
+engine silent for two minutes is treated as hung.
+
+**The engine's CPU count follows the container quota**, and the proxy keeps more idle connections
+to the engine.
+
 ## 0.7.0
 
 Works with the same engines as 0.6.4: engine 0.4.2 and newer (0.5.6 for record locks, 0.6.4 for
