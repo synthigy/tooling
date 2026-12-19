@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.2
+
+Works with the same engines as 0.7.0. Pairs with engine 0.7.2, where one client can no longer starve
+the others.
+
+**The proxy guards each engine, tenant and App against floods.** A `/data` body over 4 MB is refused
+before it is read. One target serves at most 1,024 requests at once, 64 of them with bodies over
+64 KB; a request that finds no slot within 2 seconds gets the engine's own busy answer
+(`SERVER_BUSY`), which every SDK resends. A stream (SSE watch, WebSocket) gives its slot back once it
+opens. One visitor address holds at most a quarter of those slots, and a `/data` body must arrive
+within 30 seconds, so a few slow clients cannot fill them.
+
 ## 0.7.1
 
 Works with the same engines as 0.7.0. Pairs with engine 0.7.1, whose SQLite default pool is now 16.
