@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.7.3
+
+Works with the same engines as 0.7.0. Pairs with engine 0.7.3, whose streams can heartbeat.
+
+**New Apps hosts keep App images on their own disk image** (10 GB; `--apps-images <size>` chooses,
+grow-only), so an image that unpacks far larger than its archive fills that store and not the root
+filesystem. `service install` now always installs xfsprogs. Hosts whose images already live on the
+root disk keep them there; install says so.
+
+**`up --join` is now `up --foreground`,** so `synthigy join` is the only join. Service units
+written by `service install` use the new name; `--join` is still accepted, hidden, for older units.
+
+**Proxy and engine link.** Every engine request body is capped, not only `/data`, and a stray
+`Upgrade` header no longer lifts the body time limit. One IPv6 visitor counts as one, whichever
+address of their /64 they use. Behind a trusted edge that adds its own `X-Forwarded-For` line a
+visitor can no longer fake their address, and a tenant engine logs the visitor's address. One
+stranger can no longer use up a tenant's certificate asks with made-up names. A routing table that
+fails to load keeps the routes the portal had. The engine link no longer stalls after an outage that
+filled its control queue, and an engine line over 1 MB no longer cuts the portal off.
+
+**Apps.** A crashed App restarted with the same package keeps its client secret. A Podman error
+during a redeploy no longer removes the running App. A new App never takes the port of a stopped
+one. An App image archive over `SYNTHIGY_FILES_MAX_BYTES` is refused before Podman loads it. Two
+instances on one Apps pool no longer remove each other's App. Container CPU no longer reads 0 under
+load. `app logs -f` keeps up with an App that logs fast.
+
+**Windows.** Restart, Stop and Upgrade work (they sent SIGTERM, which Windows rejects). The browser
+opener no longer goes through `cmd.exe` and opens only http(s) URLs. `down` no longer kills an
+unrelated process that reused a pid.
+
+**Also fixed.** Setup stops and says so when it cannot save `.env`. A git push whose request ended
+while it waited for the lock no longer leaves the repository locked. Calls to release servers give
+up when the server never answers. `instances.json` and the cached release manifest are written
+atomically. Ctrl-Z in `synthigy exec` suspends the job. `xsql run` uses a declared parameter type
+even without a default. Offline, `latest` starts the highest release already downloaded.
+
 ## 0.7.2
 
 Works with the same engines as 0.7.0. Pairs with engine 0.7.2, where one client can no longer starve
